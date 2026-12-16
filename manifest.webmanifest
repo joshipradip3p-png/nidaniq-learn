@@ -1,0 +1,10 @@
+{
+  "name": "NidanIQ Learn",
+  "short_name": "NidanIQ",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f8f5",
+  "theme_color": "#123b35",
+  "description": "Clinical learning companion for Ayurveda students."
+}

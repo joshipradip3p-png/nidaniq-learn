@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b35">
+<meta name="description" content="NidanIQ Learn — clinical learning for Ayurveda students.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>NidanIQ Learn</title>
+<style>
+:root{--green:#123b35;--mint:#e8f1ed;--gold:#c49a50;--ink:#1d2926;--muted:#687570;--paper:#f7f8f5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--green);color:white;padding:22px 18px 26px;border-radius:0 0 24px 24px}
+.brand{font-size:12px;letter-spacing:2px;color:#d9c18e;font-weight:700}.brand strong{font-size:23px;letter-spacing:.3px;color:#fff;display:block;margin-top:3px}
+header p{margin:8px 0 0;color:#e1ebe7;font-size:14px}
+main{max-width:760px;margin:auto;padding:18px 16px 92px}
+h2{font-size:19px;margin:22px 0 12px}.muted{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:white;border:1px solid #e4e9e5;border-radius:16px;padding:16px;box-shadow:0 3px 12px #1b34250a}
+.tile{min-height:112px}.tile .emoji{font-size:24px}.tile b{display:block;margin-top:8px}.tile small{color:var(--muted)}
+button{border:0;border-radius:12px;background:var(--green);color:white;padding:12px 15px;font:600 14px system-ui;cursor:pointer}
+button.secondary{background:var(--mint);color:var(--green)}button.option{display:block;width:100%;text-align:left;margin:9px 0;background:#f3f6f3;color:var(--ink);border:1px solid #e0e7e1}
+button.option.selected{border-color:var(--green);background:var(--mint)}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e3e8e4;display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:3}
+nav button{background:transparent;color:var(--muted);padding:8px 10px;font-size:12px}nav button.active{color:var(--green);background:var(--mint)}
+.panel{display:none}.panel.active{display:block}.pill{display:inline-block;background:var(--mint);color:var(--green);padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700}
+.question{font-weight:650;margin:12px 0}.feedback{padding:12px;border-radius:12px;background:var(--mint);margin-top:12px}
+input{width:100%;padding:12px;border:1px solid #dce4de;border-radius:10px;font:inherit;margin:6px 0 12px}
+footer{text-align:center;color:var(--muted);font-size:12px;margin-top:28px}
+@media(min-width:600px){header{padding:30px calc((100% - 720px)/2) 32px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header><div class="brand">NIDANIQ <strong>Learn</strong></div><p>Understand deeply. Learn clinically. Grow confidently.</p></header>
+<main>
+<section id="home" class="panel active">
+  <div class="card"><span class="pill">BAMS STUDENT LEARNING</span><h2 style="margin-bottom:4px">Welcome to your learning space</h2><p class="muted">Build clinical reasoning through structured study, cases, MCQs and viva practice.</p><div><b id="progressText">Your practice progress: 0%</b><div style="height:7px;background:#e8eee9;border-radius:10px;margin-top:8px"><div id="progressBar" style="height:7px;width:0;background:#c49a50;border-radius:10px"></div></div></div></div>
+  <h2>Explore learning</h2><div class="grid">
+    <div class="card tile" onclick="show('study')"><span class="emoji">📚</span><b>Study Notes</b><small>Structured topic learning</small></div>
+    <div class="card tile" onclick="show('case')"><span class="emoji">🩺</span><b>Clinical Cases</b><small>Educational case practice</small></div>
+    <div class="card tile" onclick="show('quiz')"><span class="emoji">✍️</span><b>MCQ Practice</b><small>Test your understanding</small></div>
+    <div class="card tile" onclick="show('viva')"><span class="emoji">🎓</span><b>Viva Practice</b><small>Prepare concise answers</small></div>
+    <div class="card tile" onclick="show('tutor')"><span class="emoji">💡</span><b>AI Tutor Preview</b><small>Sample learning assistant</small></div>
+    <div class="card tile" onclick="show('about')"><span class="emoji">ℹ️</span><b>About NidanIQ</b><small>Our learning approach</small></div>
+  </div>
+</section>
+<section id="study" class="panel"><button class="secondary" onclick="show('home')">← Home</button><h2>Jwara — introductory study notes</h2><div class="card"><h3>Learning objectives</h3><ul><li>Understand the meaning of Jwara in Ayurveda.</li><li>Revise the broad classification of Jwara.</li><li>Relate clinical features to systematic history-taking.</li></ul><h3>Core concept</h3><p>Jwara is described as an important disorder in Ayurveda. Study its nidana, samprapti, rupa, upashaya-anupashaya and samprapti-based assessment in a structured manner.</p><h3>Clinical learning points</h3><ul><li>Begin with duration, onset and pattern of fever.</li><li>Ask about associated symptoms and relevant exposures.</li><li>Record vital signs and assess warning features in real clinical settings.</li><li>Correlate Ayurvedic concepts with appropriate contemporary clinical knowledge.</li></ul><p class="muted">This introductory module is educational and not a clinical protocol.</p></div></section>
+<section id="case" class="panel"><button class="secondary" onclick="show('home')">← Home</button><h2>Clinical case exercise</h2><span class="pill">FICTIONAL EDUCATIONAL CASE</span><div class="card"><p>A 21-year-old student reports fever for two days with body ache and reduced appetite. No examination findings or investigations are supplied.</p><p><b>Think through these questions:</b></p><ol><li>What additional history would you collect?</li><li>Which vital signs and examination findings are important?</li><li>What features would require urgent in-person assessment?</li><li>How would you organize an educational differential diagnosis?</li></ol><button onclick="document.getElementById('caseHint').hidden=false">Reveal learning hint</button><div id="caseHint" class="feedback" hidden>Do not jump to a diagnosis from limited information. Clarify fever pattern, associated symptoms, exposure history, hydration, comorbidities and warning signs. In real patients, assessment must be performed by a qualified clinician.</div></div></section>
+<section id="quiz" class="panel"><button class="secondary" onclick="show('home')">← Home</button><h2>MCQ practice</h2><div class="card"><div class="muted" id="qCount">Question 1 of 3</div><div class="question" id="question"></div><div id="answers"></div><div id="quizFeedback" class="feedback" hidden></div><button id="nextBtn" onclick="nextQuestion()" hidden>Next question</button></div></section>
+<section id="viva" class="panel"><button class="secondary" onclick="show('home')">← Home</button><h2>Viva practice — Jwara</h2><div class="card"><details><summary>Define Jwara.</summary><p>Present the classical definition from your prescribed textbook, then explain its clinical significance in your own words.</p></details><hr><details><summary>How will you take history in a patient with fever?</summary><p>Cover onset, duration, pattern, associated symptoms, exposures, medication history, comorbidities and warning features.</p></details><hr><details><summary>What is the importance of Nidana in assessment?</summary><p>Explain how etiological factors help frame the pathogenesis and guide systematic clinical reasoning.</p></details></div></section>
+<section id="tutor" class="panel"><button class="secondary" onclick="show('home')">← Home</button><h2>AI Tutor preview</h2><div class="card"><span class="pill">DEMO — NOT LIVE AI</span><p>This preview shows the intended tutor experience. It does not connect to ChatGPT or another AI service.</p><label for="topic">Enter a learning topic</label><input id="topic" placeholder="e.g. Samprapti of Jwara"><button onclick="tutorDemo()">Generate sample study prompt</button><div id="tutorReply" class="feedback" hidden></div></div></section>
+<section id="about" class="panel"><button class="secondary" onclick="show('home')">← Home</button><h2>About NidanIQ Learn</h2><div class="card"><p>NidanIQ Learn is an educational learning companion concept for Ayurveda students, beginning with case-based learning, revision and clinical reasoning.</p><p><b>Our principle:</b> AI should support learning, not replace teachers, qualified clinicians or professional judgement.</p><p class="muted">This first web release stores practice progress only in this browser. It has no student accounts, cloud sync, live AI or patient-care functionality.</p></div></section>
+<footer>© NidanIQ Learn · Educational use only · Not for diagnosis or treatment</footer>
+</main>
+<nav><button class="active" data-page="home" onclick="show('home')">⌂<br>Home</button><button data-page="study" onclick="show('study')">▤<br>Learn</button><button data-page="quiz" onclick="show('quiz')">✓<br>MCQs</button><button data-page="viva" onclick="show('viva')">☆<br>Viva</button></nav>
+<script>
+const pages=['home','study','case','quiz','viva','tutor','about'];
+function show(id){pages.forEach(p=>document.getElementById(p).classList.toggle('active',p===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+const qs=[
+{q:'Which is a useful first step when assessing a person with fever?',a:['Assume a diagnosis immediately','Collect a structured history and assess vital signs','Start treatment without assessment'],c:1,e:'A structured history and assessment of vital signs help establish the clinical context.'},
+{q:'In educational case analysis, what should be done when information is insufficient?',a:['Invent missing findings','State uncertainty and identify what more is needed','Give a definitive diagnosis'],c:1,e:'Recognizing uncertainty and seeking relevant information are core clinical reasoning skills.'},
+{q:'Which source should guide classical Ayurvedic definitions in examination preparation?',a:['Unverified social media posts','Prescribed authoritative texts and teaching references','Random online comments'],c:1,e:'Use prescribed authoritative texts and verify interpretations with your teachers.'}
+];let qi=0,score=0,answered=false;
+function renderQ(){let q=qs[qi];document.getElementById('qCount').textContent=`Question ${qi+1} of ${qs.length}`;document.getElementById('question').textContent=q.q;let a=document.getElementById('answers');a.innerHTML='';q.a.forEach((v,i)=>{let b=document.createElement('button');b.className='option';b.textContent=v;b.onclick=()=>answer(i);a.appendChild(b)});document.getElementById('quizFeedback').hidden=true;document.getElementById('nextBtn').hidden=true;answered=false}
+function answer(i){if(answered)return;answered=true;let q=qs[qi],ok=i===q.c;if(ok)score++;document.querySelectorAll('.option').forEach((b,j)=>{b.disabled=true;if(j===q.c)b.classList.add('selected')});let f=document.getElementById('quizFeedback');f.hidden=false;f.textContent=(ok?'Correct. ':'Review. ')+q.e;document.getElementById('nextBtn').hidden=false;document.getElementById('nextBtn').textContent=qi===qs.length-1?'Finish quiz':'Next question'}
+function nextQuestion(){if(qi<qs.length-1){qi++;renderQ()}else{document.getElementById('question').textContent=`You scored ${score} out of ${qs.length}.`;document.getElementById('answers').innerHTML='';document.getElementById('quizFeedback').hidden=false;document.getElementById('quizFeedback').textContent='Use explanations to revise, then try again.';document.getElementById('nextBtn').textContent='Try again';document.getElementById('nextBtn').onclick=()=>{qi=0;score=0;document.getElementById('nextBtn').onclick=nextQuestion;renderQ()};localStorage.setItem('nidaniqQuizDone','1');updateProgress()}}
+function tutorDemo(){let t=document.getElementById('topic').value.trim()||'Jwara';let r=document.getElementById('tutorReply');r.hidden=false;r.textContent=`Study prompt for ${t}: (1) Define the concept using your prescribed text. (2) List key components. (3) Explain the clinical relevance. (4) Add one example. (5) Verify the answer with your teacher or textbook. This is a preset demo response, not live AI.`}
+function updateProgress(){let done=localStorage.getItem('nidaniqQuizDone')==='1';document.getElementById('progressText').textContent=`Your practice progress: ${done?'33':'0'}%`;document.getElementById('progressBar').style.width=done?'33%':'0%'}
+renderQ();updateProgress();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
