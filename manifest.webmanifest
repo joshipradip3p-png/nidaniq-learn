@@ -1,1 +1,32 @@
-{"name":"NidanIQ","short_name":"NidanIQ","start_url":"./","scope":"./","display":"standalone","background_color":"#eef2f7","theme_color":"#102b50","description":"Healthcare Intelligence for Everyone."}
+{
+  "id": "./",
+  "name": "NidanIQ \u2013 Healthcare Intelligence",
+  "short_name": "NidanIQ",
+  "description": "Healthcare intelligence, learning and wellbeing resources.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a1b31",
+  "theme_color": "#102b4e",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
