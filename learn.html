@@ -95,5 +95,10 @@ document.getElementById('stopAudio').addEventListener('click',()=>{if('speechSyn
 document.querySelectorAll('.quiz-option').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.quiz-option').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');const f=document.getElementById('quizFeedback');f.className='feedback show '+(btn.dataset.answer==='right'?'good':'bad');f.textContent=btn.dataset.answer==='right'?'Correct. Jatharagni is an Ayurvedic concept, not a single modern secretion or laboratory test.':'Not quite. Review the distinction between the Ayurvedic concept and specific modern physiological processes.';}));
 document.getElementById('resetQuiz').addEventListener('click',()=>{document.querySelectorAll('.quiz-option').forEach(b=>b.classList.remove('selected'));const f=document.getElementById('quizFeedback');f.className='feedback';f.textContent='';});
 </script>
+<div style="max-width:700px;margin:24px auto;padding:18px;background:#102b4e;color:white;border-radius:12px;">
+  <h2>Roga Nidana – Topic 1</h2>
+  <p>Pathophysiology and Clinical Diagnosis</p>
+  <a href="nidaniq_topic1_draft.html" style="display:inline-block;background:white;color:#102b4e;padding:12px 18px;border-radius:8px;text-decoration:none;font-weight:bold;">Start Learning →</a>
+</div>
 </body>
 </html>
