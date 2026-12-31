@@ -306,5 +306,151 @@ footer{
  NidanIQ · Learn with clarity. Verify every source. Think clinically.
 </footer>
 
+
+<script>
+const quizQuestions = [
+ {
+  question: "Which learning method helps students understand a process visually?",
+  options: ["Flowchart", "Long paragraph", "Plain definition", "None"],
+  answer: 0,
+  explanation: "Flowcharts present processes and relationships visually."
+ },
+ {
+  question: "What is the purpose of a knowledge-check quiz?",
+  options: [
+   "Only memorisation",
+   "To assess understanding",
+   "To replace textbooks",
+   "To avoid revision"
+  ],
+  answer: 1,
+  explanation: "Quizzes help assess understanding and identify learning gaps."
+ },
+ {
+  question: "Which source should guide NidanIQ academic lessons?",
+  options: [
+   "Unverified social media",
+   "Random online articles",
+   "Prescribed textbooks and authentic classical sources",
+   "Unverified notes"
+  ],
+  answer: 2,
+  explanation: "Academic content must be verified against prescribed textbooks and authentic sources."
+ }
+];
+
+const quizArea = document.querySelector("#quiz");
+
+if (quizArea) {
+ let submitted = false;
+
+ function renderQuiz() {
+  submitted = false;
+
+  quizArea.innerHTML = `
+   <h2>Knowledge Check</h2>
+   <p>Test your understanding of this lesson.</p>
+   <div id="quizQuestions"></div>
+   <button class="btn" id="submitQuiz">Submit Answers</button>
+   <div id="quizResult" aria-live="polite"></div>
+  `;
+
+  const container = document.querySelector("#quizQuestions");
+
+  quizQuestions.forEach((q,i) => {
+   const item = document.createElement("div");
+   item.className = "quiz-question";
+
+   const heading = document.createElement("h3");
+   heading.textContent = (i+1) + ". " + q.question;
+   item.appendChild(heading);
+
+   q.options.forEach((option,j) => {
+    const label = document.createElement("label");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "question" + i;
+    radio.value = j;
+    label.appendChild(radio);
+    label.appendChild(document.createTextNode(" " + option));
+    item.appendChild(label);
+   });
+
+   container.appendChild(item);
+  });
+
+  document.querySelector("#submitQuiz")
+   .addEventListener("click", checkAnswers);
+ }
+
+ function checkAnswers() {
+  if (submitted) return;
+
+  let score = 0;
+  let unanswered = false;
+
+  quizQuestions.forEach((q,i) => {
+   const selected = document.querySelector(
+    'input[name="question' + i + '"]:checked'
+   );
+
+   if (!selected) {
+    unanswered = true;
+    return;
+   }
+
+   if (Number(selected.value) === q.answer) score++;
+  });
+
+  if (unanswered) {
+   document.querySelector("#quizResult").textContent =
+    "Please answer all questions before submitting.";
+   return;
+  }
+
+  submitted = true;
+
+  const result = document.querySelector("#quizResult");
+  result.innerHTML = "";
+
+  const summary = document.createElement("h3");
+  summary.textContent =
+   "Your score: " + score + " / " + quizQuestions.length;
+  result.appendChild(summary);
+
+  quizQuestions.forEach((q,i) => {
+   const selected = Number(
+    document.querySelector(
+     'input[name="question' + i + '"]:checked'
+    ).value
+   );
+
+   const feedback = document.createElement("div");
+   feedback.className = "note";
+
+   const title = document.createElement("b");
+   title.textContent =
+    selected === q.answer ? "Correct!" : "Incorrect.";
+   feedback.appendChild(title);
+
+   const explanation = document.createElement("p");
+   explanation.textContent =
+    "Correct answer: " + q.options[q.answer] +
+    ". " + q.explanation;
+   feedback.appendChild(explanation);
+
+   result.appendChild(feedback);
+  });
+
+  const retry = document.createElement("button");
+  retry.className = "btn";
+  retry.textContent = "Try Again";
+  retry.addEventListener("click",renderQuiz);
+  result.appendChild(retry);
+ }
+
+ renderQuiz();
+}
+</script>
 </body>
 </html>
